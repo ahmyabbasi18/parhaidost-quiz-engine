@@ -45,7 +45,33 @@ export default function Mock() {
 }
 ```
 
-All on-screen words can be changed through the `labels` prop (for Urdu or Roman Urdu UIs).
+### Urdu labels
+
+Pass `labels` to translate the screen controls and results. For example, using the same
+`QuizScreen` and `course` imports as above:
+
+```tsx
+const urduLabels = {
+  next: 'اگلا سوال',
+  finish: 'ختم کریں',
+  back: 'واپس',
+  score: 'حاصل کردہ نمبر',
+  weak: 'مزید مشق کے لیے موضوعات',
+  rightAnswer: 'درست جواب',
+  doubt: 'اپنے نوٹس میں اس جواب کی تصدیق کریں۔',
+  empty: 'کوئی سوال نہیں ملا۔',
+  question: 'سوال',
+  time: 'وقت',
+};
+
+export default function UrduMock() {
+  return <QuizScreen course={course} mode="mock" labels={urduLabels} />;
+}
+```
+
+You can override just one label, for example `labels={{ next: 'Agla sawal' }}` for Roman Urdu.
+Omitted labels keep their English defaults. The questions, choices and lesson titles still
+come from the course file; supply those in Urdu too for a fully translated quiz.
 
 ## Status
 
